@@ -348,7 +348,7 @@ All lists are **paginated, 10 per page** (Section 9), and filters live in the qu
 
 | Page | Behavior |
 |---|---|
-| `positions.php` | The employer's own positions with status (Open / Closed / Past deadline), applicant count, and actions: Edit, Close (if open), Delete (modal; warns that applications will be removed), View applicants |
+| `positions.php` | The employer's own positions with status from the stored `is_open` flag (Open / Closed), applicant count, and actions: Edit, Close (if open), Delete (modal; warns that applications will be removed), View applicants. A position past its deadline but not yet closed still shows as Open here; the deadline still blocks students from browsing or applying (Rule 6) |
 | `position_form.php` | Create and edit (same form). Fields: title*, type*, description, allowance (≥ 0, default 0), work setup*, deadline (optional; must be a valid date; on create it must not be in the past) |
 | `position_close.php` / `position_delete.php` (POST) | Close and delete with CSRF, ownership checked in SQL (`WHERE position_id = ? AND employer_id = ?`) |
 | `applicants.php` | Applicants to **only this employer's** positions, filterable by position and status. Columns: student name, course, year level, position, date applied, resume link, status. Status can be changed via a dropdown that shows only valid next statuses (Fetch). No email, phone, or notes shown |

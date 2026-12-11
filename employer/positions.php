@@ -37,17 +37,12 @@ $stmt->execute();
 $positions = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
-/** Display label + soft Bootstrap class for a position's computed state. */
+/** Display label + Bootstrap class from the stored is_open flag only. */
 function position_state(array $row): array
 {
-    if ((int)$row['is_open'] === 0) {
-        return ['Closed', 'text-bg-secondary'];
-    }
-    // Deadline day is inclusive: only dates BEFORE today are past.
-    if ($row['application_deadline'] !== null && $row['application_deadline'] < date('Y-m-d')) {
-        return ['Past deadline', 'text-bg-warning'];
-    }
-    return ['Open', 'text-bg-success'];
+    return (int)$row['is_open'] === 0
+        ? ['Closed', 'text-bg-secondary']
+        : ['Open', 'text-bg-success'];
 }
 
 $pageTitle = 'My positions';
